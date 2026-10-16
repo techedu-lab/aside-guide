@@ -1,0 +1,75 @@
+:root{
+  --bg:#f6f7f9; --card:#ffffff; --ink:#15181e; --sub:#555c68; --line:#e2e5ea;
+  --accent:#2f5bea; --accent-soft:#eaf0ff;
+  --go:#127a43; --go-soft:#e5f5ec; --skip:#b4410f; --skip-soft:#fdeee4;
+  --warn:#c21d3a; --warn-soft:#fdebee;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111318; --card:#1a1d24; --ink:#eef0f4; --sub:#a6adba; --line:#2c313b;
+    --accent:#7d9dff; --accent-soft:#1d2645;
+    --go:#5fd394; --go-soft:#13301f; --skip:#ff9a63; --skip-soft:#3a2214;
+    --warn:#ff7085; --warn-soft:#3a1720;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+.wrap{max-width:820px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:32px;line-height:1.25;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.lead{color:var(--sub);margin:0 0 20px}
+.meta{font-size:14px;color:var(--sub)}
+a{color:var(--accent)}
+.k{display:inline-block;padding:0 7px;border-radius:6px;border:1px solid var(--line);background:var(--card);
+  font-weight:700;font-size:.92em;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 9px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.tag.go{background:var(--go-soft);color:var(--go)}
+.tag.skip{background:var(--skip-soft);color:var(--skip)}
+.tag.keep{background:var(--accent-soft);color:var(--accent)}
+.alert{border:2px solid var(--warn);background:var(--warn-soft);border-radius:14px;padding:14px 18px;margin:18px 0 26px}
+.alert b{color:var(--warn)}
+.alert p{margin:4px 0}
+.downloads{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.downloads a{display:inline-block;padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);
+  text-decoration:none;font-weight:700;font-size:15px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;margin:0 0 16px;
+  display:grid;grid-template-columns:44px 1fr;gap:4px 14px;break-inside:avoid}
+.num{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;
+  font-weight:800;font-size:22px;display:grid;place-items:center}
+.step ol,.step ul{margin:8px 0 0;padding-left:20px}
+.step li{margin:4px 0}
+.note{font-size:15px;color:var(--sub);margin:8px 0 0}
+figure{margin:12px 0 0;grid-column:2}
+figure img{display:block;max-width:100%;border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:14px;color:var(--sub);margin-top:4px}
+.skiptable{width:100%;border-collapse:collapse;margin:10px 0 0;font-size:15.5px}
+.skiptable th,.skiptable td{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.skiptable th{font-size:13px;color:var(--sub);font-weight:700}
+.done{text-align:center;font-weight:800;font-size:20px;padding:16px;border-radius:14px;background:var(--go-soft);color:var(--go);margin:4px 0 30px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 10px;break-inside:avoid}
+.faq summary{font-weight:800;cursor:pointer}
+.faq details p,.faq details ul{margin:8px 0 2px}
+.qr{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:28px}
+.qr img{width:120px;height:120px;background:#fff;padding:6px;border-radius:8px}
+footer{margin-top:24px;font-size:13px;color:var(--sub)}
+@media (max-width:520px){
+  h1{font-size:26px}
+  .k{white-space:normal}
+  .step{grid-template-columns:36px 1fr;padding:16px 14px 12px}
+  .num{width:36px;height:36px;font-size:18px}
+  .qr{flex-direction:column;text-align:center}
+}
+@media print{
+  :root{--bg:#fff}
+  body{font-size:12.5pt}
+  .wrap{max-width:none;padding:0}
+  .downloads,.noprint{display:none}
+  .faq details{padding:8px 12px}
+  .faq summary{list-style:none}
+  .step{padding:12px 14px 10px;margin-bottom:10px}
+  h2.sec{break-before:page}
+  a{color:inherit;text-decoration:none}
+}
+@page{size:A4;margin:14mm 14mm 14mm}
